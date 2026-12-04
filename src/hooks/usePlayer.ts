@@ -4,7 +4,7 @@ const DEFAULT_COUNTER = 20;
 
 const usePlayer = () => {
     const [counter, setCounter] = useState(DEFAULT_COUNTER);
-    const incrementCounter = () => {
+    const increaseCounter = () => {
         setCounter((prevCounter) => prevCounter + 1);
   };
     const decrementCounter = () => {
@@ -22,7 +22,7 @@ const usePlayer = () => {
 
     return {
     counter,
-    incrementCounter,
+    increaseCounter,
     decrementCounter,
     resetCounter,
   };

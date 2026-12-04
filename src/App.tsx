@@ -1,28 +1,54 @@
 import Player from './Components/player';
-import usePlayer from './hooks/usePlayer';
+import usePlayers from './hooks/usePlayers';
 
 function App() {
-  const player1 = usePlayer();
-  const player2 = usePlayer();
+  const {
+    players,
+    increaseCounter,
+    decreaseCounter,
+    resetPlayerCounter,
+    removePlayer,
+    resetPlayers,
+    addPlayer,
+    haveTwoOrMorePlayers,
+  } = usePlayers();
+
   const handleOnResetClick = () => {
-    player1.resetCounter();
-    player2.resetCounter();
+    resetPlayerCounter();
   };
+
+  const handleOnAddPlayerClick = () => {
+    addPlayer();
+  }
+
+  const handleOnResetPlayersClick = () => {
+    resetPlayers();
+  }
+
   return(
     <div>
       <button onClick={handleOnResetClick}>Reset</button>
-      <Player
-        counter={player1.counter}
-        onincrementCounter={player1.incrementCounter}
-        ondecrementCounter={player1.decrementCounter}
-        playerLabel="Player 1"
-      />
-      <Player
-        counter={player2.counter}
-        onincrementCounter={player2.incrementCounter}
-        ondecrementCounter={player2.decrementCounter}
-        playerLabel="Player 2"
-      />
+      <button onClick={handleOnAddPlayerClick}>Add Player</button>
+      {
+        haveTwoOrMorePlayers ?    
+        <button onClick={handleOnResetPlayersClick}>Reset Players</button>
+        : null
+      }
+      {
+        players.map((player, index) => {
+          return (
+            <Player
+              key={player.id}
+              player={player}
+              onIncreaseCounter={() => increaseCounter(player)}
+              onDecreaseCounter={() => decreaseCounter(player)}
+              onDeletePlayer={() => removePlayer(player.id)}
+              playerLabel={`Player ${index + 1}`}
+              showDeleteButton= {haveTwoOrMorePlayers}
+            />
+          )
+        })
+      }
     </div>
   );
 }
