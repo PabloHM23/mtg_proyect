@@ -3,6 +3,7 @@ import { useState } from 'react';
 export interface IPlayer {
     counter: number;
     id: string;
+    name: string;
 }
 const DEFAULT_COUNTER = 20;
 
@@ -10,23 +11,26 @@ const DEFAULT_PLAYERS: IPlayer[] = [
     {
         id: crypto.randomUUID(),
         counter: DEFAULT_COUNTER,
+        name: 'Player 1',
     },
     {
         id: crypto.randomUUID(),
         counter: DEFAULT_COUNTER,
+        name: 'Player 2',
     }
 ];
 
 const usePlayers = () => {
     const [players, setPlayers] = useState<IPlayer[]>(DEFAULT_PLAYERS);
     const addPlayer = () => {
-        const newPlayer: IPlayer = {
-            counter: DEFAULT_COUNTER,
-            id: crypto.randomUUID(),
-        };
-        setPlayers(
-            (prevPlayers) => [...prevPlayers, newPlayer]
-        )
+        setPlayers((prevPlayers) => [
+            ...prevPlayers,
+            {
+                counter: DEFAULT_COUNTER,
+                id: crypto.randomUUID(),
+                name: `Player ${prevPlayers.length + 1}`,
+            },
+        ]);
     };
 
     const removePlayer = (id: string) => {
@@ -47,6 +51,12 @@ const usePlayers = () => {
                 return p
             })
         );
+    };
+
+    const updatePlayerName = (id: string, name: string) => {
+        setPlayers((prevPlayers) => prevPlayers.map((player) => (
+            player.id === id ? { ...player, name } : player
+        )));
     };
 
     const increaseCounter = (player: IPlayer) => {
@@ -79,6 +89,7 @@ const usePlayers = () => {
         players,
         addPlayer,
         removePlayer,
+        updatePlayerName,
         increaseCounter,
         decreaseCounter,
         resetPlayers,
